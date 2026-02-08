@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<p>This is a paragraph.</p>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AzerothStore | Elite Gaming Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #090712;
+            --sidebar-bg: #110c1f;
+            --accent: #8b5cf6; /* Parlak Mor */
+            --accent-glow: rgba(139, 92, 246, 0.4);
+            --card-bg: #1a1429;
+            --text-gray: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-deep); color: #fff; overflow-x: hidden; }
+
+        /* --- ÜST BAR / İSTEK BUTONU --- */
+        .top-nav {
+            position: fixed; top: 0; right: 0; left: 300px; height: 80px;
+            display: flex; align-items: center; justify-content: flex-end;
+            padding: 0 40px; z-index: 90; background: linear-gradient(to bottom, var(--bg-deep), transparent);
+        }
+
+        .request-btn {
+            background: linear-gradient(135deg, #a855f7, #6b21a8);
+            color: white; padding: 12px 24px; border-radius: 12px;
+            font-weight: 700; border: none; cursor: pointer;
+            box-shadow: 0 8px 20px var(--accent-glow); transition: 0.3s;
+        }
+        .request-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px var(--accent-glow); }
+
+        /* --- SİDEBAR --- */
+        .sidebar {
+            width: 300px; background: var(--sidebar-bg); height: 100vh;
+            position: fixed; left: 0; top: 0; padding: 40px 25px;
+            border-right: 1px solid rgba(255,255,255,0.05); overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 1.6rem; font-weight: 800; color: var(--accent);
+            text-align: center; margin-bottom: 50px; cursor: pointer;
+            letter-spacing: -1px; user-select: none;
+        }
+
+        .filter-section { margin-bottom: 30px; }
+        .filter-label { font-size: 0.75rem; font-weight: 700; color: var(--text-gray); margin-bottom: 15px; display: block; text-transform: uppercase; }
+
+        .price-row { display: flex; gap: 10px; }
+        .input-dark {
+            width: 100%; background: var(--glass); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; padding: 12px; color: white; outline: none; transition: 0.3s;
+        }
+        .input-dark:focus { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+
+        .check-group { display: flex; flex-direction: column; gap: 12px; }
+        .check-item { display: flex; align-items: center; cursor: pointer; font-size: 0.9rem; color: #cbd5e1; }
+        .check-item input { margin-right: 12px; accent-color: var(--accent); width: 18px; height: 18px; }
+
+        .apply-btn {
+            width: 100%; padding: 15px; background: var(--glass); border: 1px solid var(--accent);
+            color: white; font-weight: 700; border-radius: 12px; cursor: pointer; transition: 0.3s;
+        }
+        .apply-btn:hover { background: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+
+        /* --- İÇERİK --- */
+        .main-content { margin-left: 300px; padding: 100px 40px 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+
+        /* --- KART TASARIMI --- */
+        .card {
+            background: var(--card-bg); border-radius: 24px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03); transition: 0.4s ease;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+        .img-box { position: relative; height: 200px; width: 100%; overflow: hidden; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover .card-img { scale: 1.1; }
+
+        .badge {
+            position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px); padding: 5px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;
+        }
+
+        .card-body { padding: 25px; }
+        .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+        .card-desc { font-size: 0.85rem; color: var(--text-gray); line-height: 1.6; margin-bottom: 20px; }
+        
+        .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+        .price { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+        .id-btn { 
+            background: #1f1a33; border: 1px solid var(--accent); color: white;
+            padding: 8px 16px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+        }
+
+        /* --- MODALLAR & ADMİN --- */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center;
+        }
+        .modal-box { 
+            background: var(--sidebar-bg); width: 90%; max-width: 500px; 
+            padding: 40px; border-radius: 24px; border: 1px solid var(--accent);
+            max-height: 90vh; overflow-y: auto;
+        }
+
+        #adminPanel { display: none; } /* Tetikleyici ile açılacak */
+
+        @media (max-width: 900px) {
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-left: 0; padding-top: 20px; }
+            .top-nav { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <button class="request-btn" onclick="openModal('requestModal')">✨ İSTEK İLAN</button>
+    </div>
+
+    <div class="sidebar">
+        <div class="logo" id="siteLogo">AZEROTH STORE</div>
+        
+        <div class="filter-section">
+            <span class="filter-label">Bütçe (₺)</span>
+            <div class="price-row">
+                <input type="number" id="minPrice" class="input-dark" placeholder="Min">
+                <input type="number" id="maxPrice" class="input-dark" placeholder="Max">
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <span class="filter-label">Sunucu</span>
+            <div class="check-group">
+                <label class="check-item"><input type="checkbox" class="filter-server" value="TR"> TR (İstanbul)</label>
+                <label class="check-item"><input type="checkbox" class="filter-server" value="EU"> EU (Frankfurt)</label>
+                <label class="check-item"><input type="checkbox" class="filter-server" value="NA"> NA (Kuzey Amerika)</label>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <span class="filter-label">Level Aralığı</span>
+            <div class="check-group">
+                <label class="check-item"><input type="radio" name="lvl" class="filter-lvl" value="all" checked> Hepsi</label>
+                <label class="check-item"><input type="radio" name="lvl" class="filter-lvl" value="low"> 1 - 50 Seviye</label>
+                <label class="check-item"><input type="radio" name="lvl" class="filter-lvl" value="mid"> 51 - 150 Seviye</label>
+                <label class="check-item"><input type="radio" name="lvl" class="filter-lvl" value="high"> 150+ Seviye</label>
+            </div>
+        </div>
+
+        <button class="apply-btn" onclick="applyFilters()">FİLTRELERİ UYGULA</button>
+    </div>
+
+    <div class="main-content">
+        <div class="grid" id="ilanlarContainer">
+            
+            <div class="card" data-id="AZ-001" data-price="1750" data-server="TR" data-level="125">
+                <div class="img-box">
+                    <span class="badge">TR | LVL 125</span>
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop" class="card-img">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Yücelik 3 | Yağmacı Karambit</h3>
+                    <p class="card-desc">Tüm ajanlar açık, bıçak ve Phantom skinleri mevcut full set hesap.</p>
+                    <div class="card-footer">
+                        <span class="price">1.750 ₺</span>
+                        <button class="id-btn" onclick="copyId('AZ-001')">ID KOPYALA</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<div id="requestModal" class="modal">
+        <div class="modal-box">
+            <h2 style="margin-bottom:10px; color:var(--accent);">İstek İlan</h2>
+            <p style="font-size:0.85rem; color:var(--text-gray); margin-bottom:20px;">Aradığınız hesabın özelliklerini yazın, sizin için bulalım.</p>
+            
+            <form action="https://formspree.io/f/xzdabqew" method="POST">
+                <textarea name="hesap_ozellikleri" class="input-dark" placeholder="Nasıl bir hesap arıyorsunuz? (Örn: Yağmacı Vandal'lı, Yücelik rank)" rows="5" required style="margin-bottom:15px;"></textarea>
+                
+                <input type="number" name="butce" class="input-dark" placeholder="Bütçeniz (₺)" required style="margin-bottom:20px;">
+                
+                <button type="submit" class="apply-btn">İSTEĞİ GÖNDER</button>
+                <button type="button" class="id-btn" style="width:100%; margin-top:10px; border:none;" onclick="closeModal('requestModal')">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="modal">
+        <div class="modal-box">
+            <h2 style="color:var(--accent); margin-bottom:20px;">Azeroth Admin Panel</h2>
+            
+            <div style="border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom:20px; padding-bottom:20px;">
+                <span class="filter-label">Yeni İlan Ekle</span>
+                <input type="file" id="admImg" class="input-dark" style="margin-bottom:10px;">
+                <input type="text" id="admId" class="input-dark" placeholder="Özel ID (Örn: AZ-100)" style="margin-bottom:10px;">
+                <input type="text" id="admTitle" class="input-dark" placeholder="Başlık" style="margin-bottom:10px;">
+                <input type="number" id="admPrice" class="input-dark" placeholder="Fiyat" style="margin-bottom:10px;">
+                <select id="admServer" class="input-dark" style="margin-bottom:10px;">
+                    <option value="TR">TR</option><option value="EU">EU</option><option value="NA">NA</option>
+                </select>
+                <input type="number" id="admLvl" class="input-dark" placeholder="Level" style="margin-bottom:10px;">
+                <button class="apply-btn" onclick="generateListing()">KODU OLUŞTUR</button>
+                <div id="outBox" style="font-size:10px; background:#000; padding:10px; margin-top:10px; display:none; white-space:pre-wrap;"></div>
+            </div>
+
+            <div>
+                <span class="filter-label" style="color:#ef4444;">İlan Kaldır</span>
+                <input type="text" id="delId" class="input-dark" placeholder="Silinecek ID gir">
+                <button class="apply-btn" style="border-color:#ef4444; color:#ef4444;" onclick="removeListing()">SİL</button>
+            </div>
+            
+            <button class="id-btn" style="width:100%; margin-top:20px;" onclick="closeModal('adminPanel')">KAPAT</button>
+        </div>
+    </div>
+
+    <script>
+        // MODAL KONTROLLERİ
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        // ADMİN PANELİ TETİKLEME (L Tuşu)
+        document.addEventListener('keydown', (e) => {
+            if(e.key.toLowerCase() === 'l') {
+                const p = prompt("Azeroth Güvenlik Anahtarı:");
+                if(p === "azerot123") openModal('adminPanel');
+            }
+        });
+
+        // FİLTRELEME MOTORU
+        function applyFilters() {
+            const min = parseFloat(document.getElementById('minPrice').value) || 0;
+            const max = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            const selectedServers = Array.from(document.querySelectorAll('.filter-server:checked')).map(c => c.value);
+            const selectedLvl = document.querySelector('.filter-lvl:checked').value;
+
+            document.querySelectorAll('.card').forEach(card => {
+                const p = parseFloat(card.dataset.price);
+                const s = card.dataset.server;
+                const l = parseInt(card.dataset.level);
+
+                const priceMatch = p >= min && p <= max;
+                const serverMatch = selectedServers.length === 0 || selectedServers.includes(s);
+                let lvlMatch = (selectedLvl === "all") ||
+                               (selectedLvl === "low" && l <= 50) ||
+                               (selectedLvl === "mid" && l > 50 && l <= 150) ||
+                               (selectedLvl === "high" && l > 150);
+
+                card.style.display = (priceMatch && serverMatch && lvlMatch) ? "block" : "none";
+            });
+        }
+
+        // İLAN KODU ÜRETME
+        function generateListing() {
+            const file = document.getElementById('admImg').files[0];
+            const reader = new FileReader();
+            reader.onloadend = function() {
+                const html = `
+                <div class="card" data-id="${document.getElementById('admId').value}" data-price="${document.getElementById('admPrice').value}" data-server="${document.getElementById('admServer').value}" data-level="${document.getElementById('admLvl').value}">
+                    <div class="img-box">
+                        <span class="badge">${document.getElementById('admServer').value} | LVL ${document.getElementById('admLvl').value}</span>
+                        <img src="${reader.result}" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${document.getElementById('admTitle').value}</h3>
+                        <p class="card-desc">Yeni eklenen premium hesap.</p>
+                        <div class="card-footer">
+                            <span class="price">${document.getElementById('admPrice').value} ₺</span>
+                            <button class="id-btn" onclick="copyId('${document.getElementById('admId').value}')">ID KOPYALA</button>
+                        </div>
+                    </div>
+                </div>`;
+                const out = document.getElementById('outBox');
+                out.innerText = html;
+                out.style.display = "block";
+                navigator.clipboard.writeText(html);
+                alert("Kod kopyalandı! index.html içine yapıştırın.");
+            }
+            if(file) reader.readAsDataURL(file);
+        }
+
+        // İLAN SİLME
+        function removeListing() {
+            const id = document.getElementById('delId').value;
+            const items = document.querySelectorAll('.card');
+            items.forEach(i => { if(i.dataset.id === id) i.remove(); });
+            alert(id + " ekrandan kaldırıldı.");
+        }
+
+        // KOPYALAMA
+        function copyId(val) {
+            navigator.clipboard.writeText(val);
+            alert("İlan ID Kopyalandı: " + val);
+        }
+    </script>
+</body>
+</html>
